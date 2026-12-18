@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "leash",
-  "compatibility_date": "2026-12-16",
+  "name": "leash-agents",
+  "compatibility_date": "2026-12-01",
   "observability": {
     "enabled": true
   },
