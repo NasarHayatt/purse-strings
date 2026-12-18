@@ -1,8 +1,8 @@
-# Leash
+# Purse Strings
 
 **Spending limits for AI agents, enforced by a Stellar smart contract.**
 
-AI agents are starting to pay for things: datasets, API credits, compute, other agents' services. Giving an agent a funded wallet means one leaked key, one bad prompt or one injected instruction on a web page can drain it. Leash puts the money in a Soroban contract and gives the agent a key that can only spend through a policy the owner sets:
+AI agents are starting to pay for things: datasets, API credits, compute, other agents' services. Giving an agent a funded wallet means one leaked key, one bad prompt or one injected instruction on a web page can drain it. Purse Strings puts the money in a Soroban contract and gives the agent a key that can only spend through a policy the owner sets:
 
 - **Per-payment cap**: no single payment above the limit.
 - **Rolling 24 hour cap**: total spend per day, resets 24 hours after the window opens.
@@ -15,7 +15,7 @@ The agent never holds the funds. A refused payment fails in the contract before 
 
 ## Live on testnet
 
-**Dashboard: https://leash-agents.nasarhayat8989.workers.dev**
+**Dashboard: https://purse-strings.nasarhayat8989.workers.dev**
 
 | | |
 |---|---|
@@ -92,14 +92,14 @@ Design notes:
 
 ## Why this matters
 
-Agent payment protocols make it easy for an agent to pay. They do not decide **how much** it should be allowed to pay. Leash is that missing layer, and because it is a contract rather than a server-side rule, the limits hold even if the agent's own software is compromised.
+Agent payment protocols make it easy for an agent to pay. They do not decide **how much** it should be allowed to pay. Purse Strings is that missing layer, and because it is a contract rather than a server-side rule, the limits hold even if the agent's own software is compromised.
 
 ## Repository layout
 
 ```
 src/lib.rs        Soroban contract
 src/test.rs       9 unit tests (limits, daily reset, merchants, pause, expiry, auth)
-app/leash.mjs     Small JS client (simulate, sign, submit, decode contract errors)
+app/client.mjs     Small JS client (simulate, sign, submit, decode contract errors)
 app/setup.mjs     Deploys and configures a fresh demo on testnet
 app/agent.mjs     Demo agent with a prompt-injection attack in its task list
 web/              Read-only dashboard

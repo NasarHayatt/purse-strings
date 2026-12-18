@@ -1,5 +1,5 @@
 #![no_std]
-//! Leash: spending limits for AI agents on Stellar.
+//! Purse Strings: spending limits for AI agents on Stellar.
 //!
 //! An owner funds the contract with a token (XLM, USDC or any SAC token) and
 //! gives each agent key a policy: a per-payment cap, a rolling 24 hour cap,
@@ -107,7 +107,7 @@ pub struct MerchantSet {
 }
 
 #[contract]
-pub struct Leash;
+pub struct PurseStrings;
 
 fn owner(env: &Env) -> Address {
     env.storage()
@@ -155,7 +155,7 @@ fn check_policy(env: &Env, p: &Policy) {
 }
 
 #[contractimpl]
-impl Leash {
+impl PurseStrings {
     /// One-time setup: who owns the funds and which token the agents spend.
     pub fn init(env: Env, owner: Address, token: Address) {
         if env.storage().instance().has(&Key::Owner) {

@@ -1,4 +1,4 @@
-// Small client for the Leash contract on Stellar testnet.
+// Small client for the Purse Strings contract on Stellar testnet.
 import {
   rpc,
   Contract,
@@ -11,7 +11,7 @@ import {
   BASE_FEE,
 } from "@stellar/stellar-sdk";
 
-export const RPC_URL = process.env.LEASH_RPC || "https://soroban-testnet.stellar.org";
+export const RPC_URL = process.env.PURSE_RPC || "https://soroban-testnet.stellar.org";
 export const PASSPHRASE = Networks.TESTNET;
 export const server = new rpc.Server(RPC_URL);
 

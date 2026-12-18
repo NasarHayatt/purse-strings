@@ -1,9 +1,9 @@
-// A scripted shopping agent that pays through Leash on testnet.
+// A scripted shopping agent that pays through Purse Strings on testnet.
 // It works through a task list that includes a prompt-injection attack,
 // and shows which payments the contract lets through and which it refuses.
 // Usage: node agent.mjs   (after node setup.mjs)
 import fs from "node:fs";
-import { keypair, invoke, view, addr, i128, str, bool } from "./leash.mjs";
+import { keypair, invoke, view, addr, i128, str, bool } from "./client.mjs";
 
 const XLM = 10_000_000n;
 const cfg = JSON.parse(fs.readFileSync("testnet.json", "utf8"));

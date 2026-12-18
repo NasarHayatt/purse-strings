@@ -1,5 +1,5 @@
-// Deploys Leash to Stellar testnet and sets up a demo owner, agent and merchants.
-// Usage: node setup.mjs [path/to/leash.wasm]
+// Deploys Purse Strings to Stellar testnet and sets up a demo owner, agent and merchants.
+// Usage: node setup.mjs [path/to/purse_strings.wasm]
 // Writes public ids to testnet.json and demo secrets to .secrets.json (gitignored).
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -14,10 +14,10 @@ import {
   xdr,
   scValToNative,
 } from "@stellar/stellar-sdk";
-import { server, PASSPHRASE, fund, keypair, invoke, addr, i128, u64, bool } from "./leash.mjs";
+import { server, PASSPHRASE, fund, keypair, invoke, addr, i128, u64, bool } from "./client.mjs";
 
 const XLM = 10_000_000n; // stroops per XLM
-const wasmPath = process.argv[2] || "../target/wasm32v1-none/release/leash.wasm";
+const wasmPath = process.argv[2] || "../target/wasm32v1-none/release/purse_strings.wasm";
 
 async function submitOp(op, signer) {
   const acct = await server.getAccount(signer.publicKey());

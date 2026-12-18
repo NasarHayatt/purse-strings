@@ -1,4 +1,4 @@
-/* Leash dashboard: read-only view of a Leash contract on Stellar testnet. */
+/* Purse Strings dashboard: read-only view of a Purse Strings contract on Stellar testnet. */
 (function () {
   const S = window.StellarSdk;
   const RPC = "https://soroban-testnet.stellar.org";
