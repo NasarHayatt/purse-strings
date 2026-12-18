@@ -15,6 +15,8 @@ The agent never holds the funds. A refused payment fails in the contract before 
 
 ## Live on testnet
 
+**Dashboard: https://leash-agents.nasarhayat8989.workers.dev**
+
 | | |
 |---|---|
 | Contract | [`CDTUP5HM475H3SNT2PFVOOAWMCNKWCN65BELIIMIJDMD3WVWB5XHIIG4`](https://stellar.expert/explorer/testnet/contract/CDTUP5HM475H3SNT2PFVOOAWMCNKWCN65BELIIMIJDMD3WVWB5XHIIG4) |

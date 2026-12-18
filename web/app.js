@@ -81,7 +81,29 @@
       const tx = ev.txHash ? `<a href="${EXPERT}/tx/${ev.txHash}" target="_blank" rel="noopener">${short(ev.txHash)}</a>` : "";
       return `<tr><td>${when}</td><td><span class="tag ${kind}">${kind}</span></td><td>${detail}</td><td>${tx}</td></tr>`;
     });
-    $("events").innerHTML = rows.length ? rows.join("") : '<tr><td colspan="4" class="muted">No events in the last day.</td></tr>';
+    if (rows.length) {
+      $("events").innerHTML = rows.join("");
+      return;
+    }
+    $("events").innerHTML = await recordedRun();
+  }
+
+  // RPC keeps events for a limited time. Fall back to the recorded demo run,
+  // whose transactions stay viewable on the explorer.
+  async function recordedRun() {
+    try {
+      const cfg = await (await fetch("testnet.json")).json();
+      const run = await (await fetch("last-run.json")).json();
+      const link = (h) => (h ? `<a href="${EXPERT}/tx/${h}" target="_blank" rel="noopener">${short(h)}</a>` : "");
+      const rows = [
+        ...cfg.setupTransactions.map((s) => `<tr><td>setup</td><td><span class="tag policy">setup</span></td><td>${s.label}</td><td>${link(s.hash)}</td></tr>`),
+        ...run.log.map((l) => `<tr><td>agent</td><td><span class="tag ${l.ok ? "paid" : "blocked"}">${l.ok ? "paid" : "blocked"}</span></td><td>${l.xlm} XLM · ${l.task}${l.ok ? "" : ` · refused: <code>${l.error}</code>`}</td><td>${link(l.hash)}</td></tr>`),
+        `<tr><td>owner</td><td><span class="tag policy">policy</span></td><td>Agent paused, then a 1 XLM payment refused: <code>AgentPaused</code></td><td>${link(run.pause)}</td></tr>`,
+      ];
+      return `<tr><td colspan="4" class="muted">No events in the RPC window, showing the recorded demo run of ${new Date(run.at).toLocaleString()}.</td></tr>` + rows.join("");
+    } catch (_) {
+      return '<tr><td colspan="4" class="muted">No events in the last day.</td></tr>';
+    }
   }
 
   async function init() {

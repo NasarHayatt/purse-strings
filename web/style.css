@@ -27,3 +27,4 @@ a { color:var(--accent); }
 .good { color:var(--good); } .bad { color:var(--bad); }
 code { background:#0b0e13; padding:1px 5px; border-radius:4px; }
 footer { margin-top:24px; font-size:13px; }
+.tag.blocked { background:#3d1c1f; color:var(--bad); }
