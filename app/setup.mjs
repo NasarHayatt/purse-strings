@@ -84,6 +84,7 @@ console.log("fund contract:", r.hash);
 // Agent may spend at most 10 XLM per payment, 25 XLM per day, approved merchants only.
 const expires = Math.floor(Date.now() / 1000) + 90 * 86400;
 await step("set_policy", "set_policy", [addr(agent.publicKey()), i128(10n * XLM), i128(25n * XLM), u64(expires), bool(true)], owner);
+await step("set_ask_limit (agent may ask the owner for up to 60 XLM)", "set_ask_limit", [addr(agent.publicKey()), i128(60n * XLM)], owner);
 await step("allow data shop", "allow_merchant", [addr(agent.publicKey()), addr(dataShop.publicKey()), i128(15n * XLM)], owner);
 await step("allow api shop", "allow_merchant", [addr(agent.publicKey()), addr(apiShop.publicKey()), i128(20n * XLM)], owner);
 
@@ -102,7 +103,7 @@ const pub = {
 fs.writeFileSync("testnet.json", JSON.stringify(pub, null, 2));
 fs.writeFileSync(
   ".secrets.json",
-  JSON.stringify({ owner: owner.secret(), agent: agent.secret() }, null, 2),
+  JSON.stringify({ owner: owner.secret(), agent: agent.secret(), attacker: attacker.secret() }, null, 2),
 );
 console.log("Saved testnet.json (public) and .secrets.json (testnet-only demo keys).");
 void rpc; void xdr;

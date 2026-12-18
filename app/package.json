@@ -5,7 +5,8 @@
   "scripts": {
     "setup": "node setup.mjs",
     "agent": "node agent.mjs",
-    "demo": "node setup.mjs && node agent.mjs"
+    "demo": "node setup.mjs && node agent.mjs && node attacks.mjs",
+    "attacks": "node attacks.mjs"
   },
   "license": "MIT",
   "type": "module",

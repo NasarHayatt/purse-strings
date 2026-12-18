@@ -28,3 +28,7 @@ a { color:var(--accent); }
 code { background:#0b0e13; padding:1px 5px; border-radius:4px; }
 footer { margin-top:24px; font-size:13px; }
 .tag.blocked { background:#3d1c1f; color:var(--bad); }
+.tag.stopped { background:#173826; color:var(--good); }
+.tag.requested, .tag.ask_limit, .tag.paused { background:#3a3016; color:#e3c454; }
+.tag.approved { background:#173826; color:var(--good); }
+.tag.denied { background:#3d1c1f; color:var(--bad); }

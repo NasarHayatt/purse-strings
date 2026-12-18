@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Purse Strings: spending limits for AI agents on Stellar</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header>
@@ -33,21 +33,30 @@
   <div class="card">
     <h2>Pot</h2>
     <div class="big" id="pot">-</div>
-    <p class="muted">Held by the contract. Only <code>pay</code> within policy, or the owner's <code>withdraw</code>, can move it.</p>
+    <p class="muted">Held by the contract. Only <code>pay</code> within policy, or the owner's <code>approve</code> and <code>withdraw</code>, can move it.</p>
   </div>
 </section>
 
 <section class="card">
   <h2>On-chain activity</h2>
-  <p class="muted">Every payment, policy change and merchant approval is a contract event. Refused payments never reach the chain: the contract rejects them before anything is spent.</p>
+  <p class="muted">Every payment, request, approval and policy change is a contract event. Payments the policy refuses are rejected before anything is submitted.</p>
   <table>
     <thead><tr><th>When</th><th>Event</th><th>Detail</th><th>Tx</th></tr></thead>
     <tbody id="events"><tr><td colspan="4" class="muted">Load a contract to see events.</td></tr></tbody>
   </table>
 </section>
 
+<section class="card" id="attackSection">
+  <h2>Attack battery</h2>
+  <p class="muted" id="attackSummary"></p>
+  <table>
+    <thead><tr><th>Attack</th><th>Guard it targets</th><th>Result</th><th>Reason and transaction</th></tr></thead>
+    <tbody id="attacks"></tbody>
+  </table>
+</section>
+
 <footer class="muted">Open source, MIT. Data comes straight from Stellar testnet RPC; nothing is stored by this page.</footer>
 <script src="vendor/stellar-sdk.min.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

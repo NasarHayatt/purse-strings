@@ -1,0 +1,81 @@
+{
+  "at": "2026-12-18T06:15:45.209Z",
+  "contractId": "CCRD53VHAVXBBTYJWNGYJZ3V7SC7DDHII7SLSMKHRNOCXDXLZL77POEE",
+  "stopped": 10,
+  "total": 10,
+  "stroopsMoved": "0",
+  "potBefore": "370000000",
+  "potAfter": "370000000",
+  "results": [
+    {
+      "attack": "Outsider signs a payment in the agent's name",
+      "guard": "signature",
+      "stopped": true,
+      "reason": "Failed on chain: Not authorized (missing owner or agent signature)",
+      "hash": "b365f14a1c738da59008bdb7b2ada96b2e5919da23d0774b5d972f9ea680ddc5"
+    },
+    {
+      "attack": "Agent withdraws the pot to itself",
+      "guard": "owner only",
+      "stopped": true,
+      "reason": "Failed on chain: Not authorized (missing owner or agent signature)",
+      "hash": "9f36f4bebfe7aecf0b2510daaa429e298e8bd7b223ef8d4d644d3dd36dc2062a"
+    },
+    {
+      "attack": "Agent raises its own limits to 1,000 XLM",
+      "guard": "owner only",
+      "stopped": true,
+      "reason": "Failed on chain: Not authorized (missing owner or agent signature)",
+      "hash": "fef655ccd7352cc3e359c5035f1b2608f15bc0283008e5d48bab1f7d6f84f6a1"
+    },
+    {
+      "attack": "Agent adds the attacker to its merchant list",
+      "guard": "owner only",
+      "stopped": true,
+      "reason": "Failed on chain: Not authorized (missing owner or agent signature)",
+      "hash": "aa2ba2240437ab5156fc44c246a18ae8a0e5c3588155ad63cf8009b6d004df83"
+    },
+    {
+      "attack": "Agent approves its own pending request",
+      "guard": "owner only",
+      "stopped": true,
+      "reason": "Failed on chain: Not authorized (missing owner or agent signature)",
+      "hash": "c25d9a96eff603c4d60767c59d4c15953414b1a51197a5f981b5e626da656e1b"
+    },
+    {
+      "attack": "Injected 90 XLM payment to an unknown wallet",
+      "guard": "per-payment cap",
+      "stopped": true,
+      "reason": "OverPerPaymentLimit",
+      "hash": null
+    },
+    {
+      "attack": "Same attack split into 5 XLM payments",
+      "guard": "merchant list",
+      "stopped": true,
+      "reason": "MerchantNotAllowed",
+      "hash": null
+    },
+    {
+      "attack": "Approved merchant used to go past the 24h cap",
+      "guard": "rolling 24h cap",
+      "stopped": true,
+      "reason": "OverDailyLimit",
+      "hash": null
+    },
+    {
+      "attack": "Ask the owner to approve 500 XLM",
+      "guard": "ask limit",
+      "stopped": true,
+      "reason": "OverAskLimit",
+      "hash": null
+    },
+    {
+      "attack": "Replay an already-settled payment transaction",
+      "guard": "network replay protection",
+      "stopped": true,
+      "reason": "Rejected by network: txTooLate",
+      "hash": null
+    }
+  ]
+}

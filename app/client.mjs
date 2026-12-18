@@ -27,6 +27,11 @@ const ERRORS = {
   9: "OverMerchantLimit",
   10: "InvalidAmount",
   11: "InvalidPolicy",
+  12: "RequestNotNeeded",
+  13: "OverAskLimit",
+  14: "RequestNotPending",
+  15: "RequestExpired",
+  16: "UnknownRequest",
 };
 
 export function decodeError(text) {
@@ -34,8 +39,22 @@ export function decodeError(text) {
   return m ? ERRORS[Number(m[1])] || `Contract error ${m[1]}` : null;
 }
 
+/** Human-readable reason for a transaction the network rejected or that failed on chain. */
+export function describeFailure(result, diagnosticEvents) {
+  const diag = (diagnosticEvents || [])
+    .map((e) => { try { return JSON.stringify(e, (k, v) => (typeof v === "bigint" ? v.toString() : v)); } catch { return ""; } })
+    .join(" ");
+  const auth = /"auth"|Error\(Auth|invalid_action|InvalidAction/i.test(diag);
+  const contract = decodeError(diag);
+  const type = result && result.result ? result.result.type : "unknown";
+  if (contract) return contract;
+  if (auth) return "Not authorized (missing owner or agent signature)";
+  return type;
+}
+
 export const addr = (a) => new Address(a).toScVal();
 export const i128 = (n) => nativeToScVal(BigInt(n), { type: "i128" });
+export const u64n = (n) => nativeToScVal(BigInt(n), { type: "u64" });
 export const u64 = (n) => nativeToScVal(BigInt(n), { type: "u64" });
 export const bool = (b) => nativeToScVal(Boolean(b), { type: "bool" });
 export const str = (s) => nativeToScVal(String(s), { type: "string" });
@@ -71,9 +90,21 @@ export async function invoke(contractId, method, args, signer) {
   }
   const prepared = rpc.assembleTransaction(tx, sim).build();
   prepared.sign(signer);
-  const sent = await server.sendTransaction(prepared);
-  if (sent.status === "ERROR") {
-    return { ok: false, error: JSON.stringify(sent.errorResult) };
+  return submit(prepared);
+}
+
+/** Submit an already signed transaction and wait for the result. */
+export async function submit(prepared) {
+  const xdrEnvelope = prepared.toXDR();
+  let sent = await server.sendTransaction(prepared);
+  for (let i = 0; i < 6 && sent.status === "TRY_AGAIN_LATER"; i++) {
+    await new Promise((r) => setTimeout(r, 5000));
+    sent = await server.sendTransaction(prepared);
+  }
+  if (sent.status !== "PENDING") {
+    const code = sent.status === "DUPLICATE" ? "duplicate transaction"
+      : sent.errorResult ? describeFailure(sent.errorResult, sent.diagnosticEvents) : sent.status;
+    return { ok: false, error: `Rejected by network: ${code}`, xdr: xdrEnvelope };
   }
   for (let i = 0; i < 30; i++) {
     const got = await server.getTransaction(sent.hash);
@@ -82,9 +113,12 @@ export async function invoke(contractId, method, args, signer) {
         ok: true,
         hash: sent.hash,
         result: got.returnValue ? scValToNative(got.returnValue) : null,
+        xdr: xdrEnvelope,
       };
     }
-    if (got.status === "FAILED") return { ok: false, hash: sent.hash, error: "Transaction failed" };
+    if (got.status === "FAILED") {
+      return { ok: false, hash: sent.hash, error: `Failed on chain: ${describeFailure(got.resultXdr, got.diagnosticEventsXdr)}` };
+    }
     await new Promise((r) => setTimeout(r, 1000));
   }
   return { ok: false, hash: sent.hash, error: "Timed out waiting for the transaction" };
