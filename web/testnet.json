@@ -1,0 +1,36 @@
+{
+  "network": "testnet",
+  "contractId": "CDTUP5HM475H3SNT2PFVOOAWMCNKWCN65BELIIMIJDMD3WVWB5XHIIG4",
+  "wasmHash": "a2a0d0060206cc0cca8d4bef68e92488168d087ad527c55843c6ceebf0f5852a",
+  "wasmUploadTx": "728f1dd8ff15675517af201bb557cafc24ac7e483e2150ba33137042cda9da99",
+  "token": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "owner": "GARXS5LT4FC3X6RAOGZ7ZI7GMRCI5KTIJI4FMKMHGSST3Y3BXI4JHQSE",
+  "agent": "GAQDE3WDX3ARLRUW5GRR2SGVQCGQP2OL6G5XVL7APA5Q2LWT7Q4V3CLQ",
+  "merchants": {
+    "dataShop": "GB6PGEGA3SNAB42CNDGRQDNQXLOAV6RHJ7NZRQFBSK4FX4WXJ2V5USUC",
+    "apiShop": "GDG42ILESZHNKII3JDOJ4ANV6DKJDMCMNHIAIADFIK4U5DH3WZKRYJOW"
+  },
+  "attacker": "GCLXVOJWTGPL4YLCT7XFGCEWRRLOF3GDRT7ZVS7QJL6Y5H6GA46WPS3Z",
+  "setupTransactions": [
+    {
+      "label": "init",
+      "hash": "7c3d565c1b3441c2c8aecbff64efafd822b03bb7b8229fb65f8e27f5f5eb455c"
+    },
+    {
+      "label": "fund contract with 100 XLM",
+      "hash": "7ee3844bcac38626094b8ee378b0cf2330106408acf58086958c17d382cd43ef"
+    },
+    {
+      "label": "set_policy",
+      "hash": "a5b76e3924fb2f3a59c47d0687b48c3e941ef05b086a7f0b87e1c34e2f9c2776"
+    },
+    {
+      "label": "allow data shop",
+      "hash": "1ea99a8eef9419cec61abcbdb7d2d027afc8dfa4630f10d477d18d990b00d36f"
+    },
+    {
+      "label": "allow api shop",
+      "hash": "a84e81f6089059978b20088e0179feae5d1b1ea786ef3f50a2115c7d4efb78b6"
+    }
+  ]
+}

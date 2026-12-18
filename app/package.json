@@ -1,0 +1,16 @@
+{
+  "name": "leash-demo",
+  "version": "1.0.0",
+  "description": "Demo agent and deploy script for the Leash contract on Stellar testnet",
+  "scripts": {
+    "setup": "node setup.mjs",
+    "agent": "node agent.mjs",
+    "demo": "node setup.mjs && node agent.mjs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "private": true
+}

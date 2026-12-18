@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leash: spending limits for AI agents on Stellar</title>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<header>
+  <h1>Leash</h1>
+  <p class="sub">Spending limits for AI agents, enforced by a Stellar smart contract. Read-only view of the live testnet deployment.</p>
+</header>
+
+<section class="card" id="pick">
+  <label>Contract <input id="cid" spellcheck="false"></label>
+  <label>Agent <input id="agent" spellcheck="false"></label>
+  <button id="load">Load</button>
+  <span id="state" class="muted"></span>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h2>Today</h2>
+    <div class="big" id="spent">-</div>
+    <div class="bar"><div id="fill"></div></div>
+    <p class="muted" id="resets"></p>
+  </div>
+  <div class="card">
+    <h2>Policy</h2>
+    <dl id="policy"></dl>
+  </div>
+  <div class="card">
+    <h2>Pot</h2>
+    <div class="big" id="pot">-</div>
+    <p class="muted">Held by the contract. Only <code>pay</code> within policy, or the owner's <code>withdraw</code>, can move it.</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>On-chain activity</h2>
+  <p class="muted">Every payment, policy change and merchant approval is a contract event. Refused payments never reach the chain: the contract rejects them before anything is spent.</p>
+  <table>
+    <thead><tr><th>When</th><th>Event</th><th>Detail</th><th>Tx</th></tr></thead>
+    <tbody id="events"><tr><td colspan="4" class="muted">Load a contract to see events.</td></tr></tbody>
+  </table>
+</section>
+
+<footer class="muted">Open source, MIT. Data comes straight from Stellar testnet RPC; nothing is stored by this page.</footer>
+<script src="vendor/stellar-sdk.min.js"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>

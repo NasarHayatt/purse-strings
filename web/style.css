@@ -1,0 +1,29 @@
+:root { --bg:#0e1116; --card:#171b22; --line:#2a313c; --text:#e8ecf1; --muted:#8b95a3; --accent:#7aa2ff; --good:#4cc38a; --bad:#ff6b6b; }
+* { box-sizing: border-box; }
+body { margin:0; padding:24px; font:15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--text); max-width:1100px; margin-inline:auto; }
+h1 { margin:0; font-size:32px; letter-spacing:.5px; }
+h2 { margin:0 0 8px; font-size:14px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }
+.sub, .muted { color:var(--muted); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:16px 0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+.grid .card { margin:0; }
+#pick { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+#pick label { display:flex; gap:6px; align-items:center; color:var(--muted); }
+#pick input { width:330px; max-width:70vw; background:#0b0e13; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font-family:ui-monospace, monospace; font-size:12px; }
+button { background:var(--accent); color:#0b0e13; border:0; border-radius:6px; padding:7px 16px; font-weight:600; cursor:pointer; }
+.big { font-size:26px; font-weight:600; margin-bottom:8px; }
+.bar { height:10px; background:#0b0e13; border-radius:5px; overflow:hidden; }
+#fill { height:100%; width:0; background:linear-gradient(90deg,var(--good),#e3c454,var(--bad)); transition:width .4s; }
+dl { display:grid; grid-template-columns:auto 1fr; gap:4px 16px; margin:0; }
+dt { color:var(--muted); } dd { margin:0; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:500; }
+a { color:var(--accent); }
+.tag { font-size:12px; padding:2px 8px; border-radius:10px; background:#232a35; }
+.tag.paid { background:#173826; color:var(--good); }
+.tag.policy { background:#2b2540; color:#b9a7ff; }
+.tag.merchant { background:#1d2b44; color:var(--accent); }
+.good { color:var(--good); } .bad { color:var(--bad); }
+code { background:#0b0e13; padding:1px 5px; border-radius:4px; }
+footer { margin-top:24px; font-size:13px; }
